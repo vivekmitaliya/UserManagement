@@ -1,7 +1,7 @@
 import axios from "axios";
 import { URL } from "../url.config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { navigate } from "../../navigation/navigationref";
+import { navigate } from "../../navigation/navigationRef";
 
 const axiosInstance = axios.create({
   baseURL: URL.api,

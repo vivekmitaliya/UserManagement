@@ -8,10 +8,10 @@ import {
 } from 'react-native';
 import CommonText from './CommonText';
 import { useState } from 'react';
-import { CloseEyeIcon, EmailIcon, OpenEyeIcon } from '../assets/icons';
 import { horizontalScale, verticalScale } from '../utils/responsiveSize';
 import { colors } from '../utils/colors';
 import { typography } from '../utils/typography';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 interface CustomButtonProps {
   onPress?: () => void;
@@ -30,14 +30,11 @@ interface CustomButtonProps {
   textInputStyleCommon?: any;
   onBlur?: any;
   onFocus?: any;
-  // search?: boolean;
   startIcon?: any;
   numberOfLines?: number;
-  // clear?: boolean;
   editable?: boolean;
   labelStyle?: any;
   onSubmitEditing?: () => void;
-  // handleClearText?: () => void;
 }
 
 const CustomTextInput: React.FC<CustomButtonProps> = ({
@@ -57,13 +54,10 @@ const CustomTextInput: React.FC<CustomButtonProps> = ({
   onBlur,
   onFocus,
   numberOfLines,
-  // search,
   startIcon,
-  // clear,
   labelStyle,
   editable,
   onSubmitEditing,
-  // handleClearText,
   ...props
 }) => {
   const [isSecure, setIsSecure] = useState(secureTextEntry);
@@ -75,20 +69,13 @@ const CustomTextInput: React.FC<CustomButtonProps> = ({
           message={label}
           textStyle={[
             typography.DMSansMedium12,
-            { color: colors.lightgrayBlue },
+            { color: colors.black },
             labelStyle,
           ]}
         />
       )}
 
       <View style={[styles.inputView, textInputStyle]}>
-        {/* {search && (
-          <SearchInputIcon
-            height={horizontalScale(16.2)}
-            width={horizontalScale(16.2)}
-          />
-        )} */}
-
         {startIcon && (
           <View
             style={{
@@ -134,36 +121,16 @@ const CustomTextInput: React.FC<CustomButtonProps> = ({
             onPress={() => setIsSecure(!isSecure)}
           >
             {isSecure ? (
-              <OpenEyeIcon
-                height={horizontalScale(16)}
-                width={horizontalScale(16)}
-              />
+              <Icon name="eye" size={24} color={colors.black} />
             ) : (
-              <CloseEyeIcon
-                height={horizontalScale(16)}
-                width={horizontalScale(16)}
-              />
+              <Icon name="eye-off" size={24} color={colors.black} />
             )}
           </TouchableOpacity>
         )}
 
         {email && (
-          <EmailIcon height={horizontalScale(16)} width={horizontalScale(16)} />
+          <Icon name="email" size={24} color={colors.black} />
         )}
-
-        {/* {clear && (
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={handleClearText}
-            style={styles.clearBtnView}
-          >
-            <CloseIcon
-              height={horizontalScale(10)}
-              width={horizontalScale(10)}
-              color={colors.black}
-            />
-          </TouchableOpacity>
-        )} */}
       </View>
     </View>
   );
@@ -173,7 +140,7 @@ export default CustomTextInput;
 
 const styles = StyleSheet.create({
   inputView: {
-    backgroundColor: colors.lightGray,
+    backgroundColor: colors.white,
     height: verticalScale(46),
     width: '100%',
     borderRadius: 12,
@@ -181,6 +148,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: horizontalScale(14),
+    borderWidth:1,
+    borderColor: colors.veryLightGray,
   },
   textInput: {
     flex: 1,
