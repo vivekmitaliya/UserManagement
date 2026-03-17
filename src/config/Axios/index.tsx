@@ -1,5 +1,5 @@
-import { AxiosResponse } from 'axios';
-import axiosInstance from './axiosInstance';
+import { AxiosResponse } from "axios";
+import axiosInstance from "./axiosInstance";
 
 const handleResponse = (
   response: AxiosResponse<any, any>,
@@ -12,7 +12,7 @@ const handleResponse = (
   },
 ) => {
   const returnValue = {
-    type: 'success',
+    type: "success",
     data: response.data,
   };
 
@@ -59,10 +59,10 @@ export const callOnGet = (url: string): any => {
               : undefined,
           },
         })
-        .then(response => {
+        .then((response) => {
           return handleResponse(response, dispatch, resolve);
         })
-        .catch(error => {
+        .catch((error) => {
           return handleError(error, dispatch, reject);
         });
     });
@@ -74,7 +74,7 @@ export const callOnPost = (url: string, data: any): any => {
     const state: any = getState();
 
     const isFormData =
-      typeof FormData !== 'undefined' && data instanceof FormData;
+      typeof FormData !== "undefined" && data instanceof FormData;
 
     return new Promise((resolve, reject) => {
       axiosInstance
@@ -82,8 +82,8 @@ export const callOnPost = (url: string, data: any): any => {
           headers: {
             Authorization: `Bearer ${state?.user?.accessToken}`,
             ...(isFormData
-              ? { 'Content-Type': 'multipart/form-data' }
-              : { 'Content-Type': 'application/json' }),
+              ? { "Content-Type": "multipart/form-data" }
+              : { "Content-Type": "application/json" }),
           },
         })
         .then(function (response) {
@@ -101,7 +101,7 @@ export const callOnPut = (url: string, data: any): any => {
     const state: any = getState();
 
     const isFormData =
-      typeof FormData !== 'undefined' && data instanceof FormData;
+      typeof FormData !== "undefined" && data instanceof FormData;
 
     return new Promise((resolve, reject) => {
       axiosInstance
@@ -109,56 +109,14 @@ export const callOnPut = (url: string, data: any): any => {
           headers: {
             Authorization: `Bearer ${state?.user?.accessToken}`,
             ...(isFormData
-              ? { 'Content-Type': 'multipart/form-data' }
-              : { 'Content-Type': 'application/json' }),
+              ? { "Content-Type": "multipart/form-data" }
+              : { "Content-Type": "application/json" }),
           },
         })
         .then(function (response) {
           return handleResponse(response, dispatch, resolve);
         })
         .catch(async function (error) {
-          return handleError(error, dispatch, reject);
-        });
-    });
-  };
-};
-
-export const callOnPostWithParams = (url: string, params: any): any => {
-  return async (dispatch: any, getState: any) => {
-    const state: any = getState();
-    return new Promise((resolve, reject) => {
-      axiosInstance
-        .post(url, params, {
-          headers: {
-            Authorization: `Bearer ${state?.user?.accessToken}`,
-          },
-        })
-        .then(function (response) {
-          return handleResponse(response, dispatch, resolve);
-        })
-        .catch(async function (error) {
-          return handleError(error, dispatch, reject);
-        });
-    });
-  };
-};
-
-export const callOnDelete = (url: string, body?: any): any => {
-  return async (dispatch: any, getState: any) => {
-    const state: any = getState();
-    return new Promise((resolve, reject) => {
-      axiosInstance
-        .delete(url, {
-          data: body,
-          headers: {
-            Authorization:
-              state?.user?.accessToken && 'Bearer' + state?.user?.accessToken,
-          },
-        })
-        .then(response => {
-          return handleResponse(response, dispatch, resolve);
-        })
-        .catch(error => {
           return handleError(error, dispatch, reject);
         });
     });

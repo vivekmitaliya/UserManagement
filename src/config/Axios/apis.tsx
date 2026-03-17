@@ -1,5 +1,8 @@
 //auth
-export const LOGIN = 'auth/login';
+export const LOGIN = "auth/login";
 
-//company
-export const UPDATE_COMPANY = (id: string) => `company/update/${id}`;
+//user
+export const USER_ADD = "users/add";
+export const UPDATE_USER = (id: number) => `users/${id}`;
+export const USER_LIST = (limit: number, skip: number) =>
+  `users?limit=${limit}&skip=${skip}`;

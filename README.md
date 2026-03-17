@@ -1,97 +1,106 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# UserManagement (React Native)
 
-# Getting Started
+A simple React Native app that authenticates against **DummyJSON**, then shows a paginated user list with user details and a modal form to **add / edit** users.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Login** (DummyJSON auth)
+- **Logout** (clears token and returns to Login)
+- **User list** with **infinite scroll pagination**
+- **User details** screen
+- **Add user** (modal form)
+- **Edit user** (modal form)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** `0.82.x` + **TypeScript**
+- **React Navigation** (Native Stack)
+- **Redux Toolkit** + **redux-persist**
+- **Axios**
+- **react-native-toast-message**
+
+## API
+
+- **Base URL**: `https://dummyjson.com/`
+- Config: `src/config/url.config.tsx`
+
+Endpoints used:
+- `POST auth/login`
+- `GET users?limit=<n>&skip=<n>`
+- `POST users/add`
+- `PUT users/<id>`
+
+## Test login credentials
+
+- **Email or username**: `emilys`
+- **Password**: `emilyspass`
+
+## Logout
+
+On the **Home** screen, tap **Logout** to clear the stored auth token (`accessToken` becomes an empty string).  
+The app will automatically redirect back to `LoginScreen`.
+
+## DummyJSON references (login + users)
+
+- **Auth docs**: [DummyJSON Auth](https://dummyjson.com/docs/auth)
+- **Users resource** (browse users / usernames): [DummyJSON Users](https://dummyjson.com/users)
+
+## Project structure (high level)
+
+- `App.tsx`: Providers (Redux, PersistGate, SafeArea, Toast)
+- `src/navigation/stackNavigation.tsx`: Stack navigator + auth gate
+- `src/screens/Login/`: Login screen
+- `src/screens/Home/`: User list + pagination + modal openers
+- `src/screens/UserDetails/`: User details screen
+- `src/components/UserModal.tsx`: Shared modal form for add/edit user
+- `src/config/Axios/`: Axios instance + thunk helpers (`callOnGet`, `callOnPost`, `callOnPut`)
+
+## Setup
+
+Install dependencies:
 
 ```sh
-# Using npm
+npm install
+```
+
+## Run the app
+
+Start Metro:
+
+```sh
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+Android:
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+iOS:
 
 ```sh
-bundle install
+cd ios && pod install
+cd .. && npm run ios
 ```
 
-Then, and every time you update your native dependencies, run:
+## Build a release APK (Android)
+
+From the project root:
 
 ```sh
-bundle exec pod install
+cd android
+./gradlew assembleRelease
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+APK output folder:
 
-```sh
-# Using npm
-npm run ios
+- `/Users/shine/Desktop/UserManagement/android/app/build/outputs/apk/release/`
 
-# OR using Yarn
-yarn ios
-```
+Recommended universal APK:
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- `/Users/shine/Desktop/UserManagement/android/app/build/outputs/apk/release/app-universal-release.apk`
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Notes
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- If you change native dependencies and things behave oddly, do a **full reload** (not fast refresh) and rebuild.
